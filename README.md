@@ -18,6 +18,15 @@ A node that shows what a batch of video clips, images or LoRA training steps wou
 
 The node has two outputs: `report` (the table as text) and `lowest_usd` (a number), if you want to save them with your images.
 
+## Rent a card with the model already on it
+
+ComfyUI on a rented GPU usually opens with its workflows and without the models. These two download the model for you and open ComfyUI a few minutes after you rent:
+
+- [Wan 2.2 14B, text to video and image to video](https://fastgpu.co/one-click-gpu-setups?utm_source=comfyui&utm_medium=readme#wan-2-2-comfyui)
+- [Z-Image Turbo, text to image](https://fastgpu.co/one-click-gpu-setups?utm_source=comfyui&utm_medium=readme#z-image-turbo-comfyui)
+
+They use RunPod's own ComfyUI image, and [the start script is open](https://github.com/founden-bot/runpod-templates). For any other model, [this is how to get it onto the machine](https://fastgpu.co/blog/run-comfyui-on-a-cloud-gpu?utm_source=comfyui&utm_medium=readme).
+
 ## The jobs
 
 | Job | Timed with |
