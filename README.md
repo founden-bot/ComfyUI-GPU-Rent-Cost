@@ -27,6 +27,8 @@ ComfyUI on a rented GPU usually opens with its workflows and without the models.
 
 They use RunPod's own ComfyUI image, and [the start script is open](https://github.com/founden-bot/runpod-templates). For any other model, [this is how to get it onto the machine](https://fastgpu.co/blog/run-comfyui-on-a-cloud-gpu?utm_source=comfyui&utm_medium=readme).
 
+Prefer ComfyUI in your browser with no GPU machine to start or stop? Compare [Comfy Cloud plans against renting a GPU by the hour](https://fastgpu.co/providers/comfycloud?utm_source=comfyui&utm_medium=readme).
+
 ## The jobs
 
 | Job | Timed with |
@@ -63,6 +65,10 @@ What that means in money changes with the prices, which is why the node reads th
 One request, only when the node runs, to `https://fastgpu.co/api/v1/creative-cost`: the job you picked and how many. No prompt, no file, nothing about your machine. Your own card and time stay on your computer: the scaling happens in the node. It needs no key and no account, and it installs nothing: it runs on Python itself and the certificate list ComfyUI already ships.
 
 ## Install
+
+**ComfyUI-Manager (recommended):** open **Manager** -> **Custom Nodes Manager**, search for **GPU Rent Cost**, click **Install**, and restart ComfyUI.
+
+**Manual install:**
 
 ```bash
 cd ComfyUI/custom_nodes
