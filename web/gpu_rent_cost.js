@@ -98,6 +98,24 @@ function show(box, result) {
   box.append(table);
 
   const notes = el("div", "", "opacity:.75;margin-top:6px;line-height:1.4");
+  if (result.quick_start?.url || result.comfy_cloud?.url) {
+    const start = el("div", "", "margin-top:6px;padding-top:6px;border-top:1px solid rgba(128,128,128,.25);line-height:1.45");
+    if (result.quick_start?.url) {
+      const line = el("div", "Ready-made GPU setup: ");
+      const qs = result.quick_start;
+      const rate = qs.usd_per_hr ? " ($" + Number(qs.usd_per_hr).toFixed(2) + "/h)" : "";
+      line.append(link(qs.label + (qs.gpu ? " on " + qs.gpu : "") + rate, qs.url));
+      start.append(line);
+    }
+    if (result.comfy_cloud?.url) {
+      const line = el("div", "In your browser: ");
+      const cc = result.comfy_cloud;
+      const detail = cc.free_runs && cc.plan_usd ? " (" + cc.free_runs + " free runs, plans from $" + cc.plan_usd + "/mo)" : "";
+      line.append(link((cc.label || "Comfy Cloud") + detail, cc.url));
+      start.append(line);
+    }
+    box.append(start);
+  }
   if (result.rows.some((row) => row.interruptible)) {
     notes.append(el("div", "* The cloud can stop this machine at any moment."));
   }
@@ -105,6 +123,7 @@ function show(box, result) {
   const source = el("div", read ? "Prices read " + read + " UTC. " : "");
   source.append(link("Timings and all prices", result.more_url));
   notes.append(source);
+  notes.append(el("div", "Some of the links are from our partners. We might earn a commission if you click one."));
   box.append(notes);
 }
 
