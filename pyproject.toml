@@ -1,6 +1,6 @@
 [project]
 name = "gpu-rent-cost"
-version = "1.0.0"
+version = "1.1.0"
 description = "See what a batch of video clips, images or LoRA training steps costs on each rented cloud GPU at today's prices, and how long it takes. Built on timings of nine real cards; enter your own run time to fit it to your workflow."
 license = { file = "LICENSE" }
 requires-python = ">=3.9"
