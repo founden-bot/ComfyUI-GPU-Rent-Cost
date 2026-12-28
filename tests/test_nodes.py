@@ -72,7 +72,19 @@ class Plan(unittest.TestCase):
             out = nodes.GPURentCost().run(JOB, 100, "cheapest first")
         text, low = out["result"]
         self.assertIn("RTX 4090", text)
+        self.assertIn("Comfy Cloud", text)
+        self.assertIn("Some of the links are from our partners.", text)
         self.assertEqual(low, min(c["best_total_usd"] for c in ANSWER["configurations"]))
+
+    def test_quick_start_and_comfy_cloud_links(self):
+        result = plan()
+        self.assertIsNotNone(result["comfy_cloud"])
+        self.assertTrue(result["comfy_cloud"]["url"].startswith("https://fastgpu.co/providers/comfycloud?"))
+        self.assertIn("utm_source=comfyui", result["comfy_cloud"]["url"])
+        if result["quick_start"]:
+            self.assertIn("?utm_source=comfyui&utm_medium=node#", result["quick_start"]["url"])
+        lora = plan(job="Train a LoRA: Wan 2.2 14B")
+        self.assertIsNone(lora["comfy_cloud"])
 
 
 if __name__ == "__main__":
