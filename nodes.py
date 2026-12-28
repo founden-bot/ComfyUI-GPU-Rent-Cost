@@ -9,9 +9,11 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 API = "https://fastgpu.co/api/v1/creative-cost"
 NOT_SET = "not set"
+SETUPS_URL = "https://fastgpu.co/one-click-gpu-setups"
+COMFY_CLOUD_URL = "https://fastgpu.co/providers/comfycloud"
 
 # label -> (mode, model id at the API, seconds of video per clip, what one unit is called, how its page opens on it)
 JOBS = {
@@ -86,13 +88,18 @@ def duration(hours):
 
 
 def tagged(url):
-    return url + ("&" if "?" in url else "?") + "utm_source=comfyui&utm_medium=node" if url else ""
+    if not url:
+        return ""
+    base, sep, frag = url.partition("#")
+    joined = base + ("&" if "?" in base else "?") + "utm_source=comfyui&utm_medium=node"
+    return joined + (sep + frag if sep else "")
 
 
 def plan(data, job, how_many, your_gpu, your_seconds, order):
     """Rows for the node, worked out from the service's answer. Raises RentCostError when nothing can be shown."""
     if data.get("error"):
         raise RentCostError(data["error"])
+    mode = JOBS[job][0]
     unit = JOBS[job][3]
     found = [c for c in data.get("configurations") or [] if c.get("best_total_usd") is not None]
     if not found:
@@ -133,6 +140,24 @@ def plan(data, job, how_many, your_gpu, your_seconds, order):
     rows.sort(key=(lambda r: (r["hours"], r["total_usd"])) if order == "fastest first" else (lambda r: (r["total_usd"], r["hours"])))
     workload = data.get("workload") or {}
     page = workload.get("detail_page_url") or ""
+    rp = data.get("runpod_one_click") or {}
+    quick_start = None
+    if rp.get("template_name") and rp.get("template_slug"):
+        quick_start = {
+            "label": rp["template_name"],
+            "gpu": rp.get("gpu") or "",
+            "usd_per_hr": rp.get("usd_per_hr"),
+            "url": tagged(SETUPS_URL + "#" + str(rp["template_slug"])),
+        }
+    comfy_cloud = None
+    if mode != "lora":
+        cc = data.get("comfy_cloud") or {}
+        comfy_cloud = {
+            "label": cc.get("label") or "Comfy Cloud",
+            "free_runs": cc.get("free_runs"),
+            "plan_usd": cc.get("plan_usd"),
+            "url": tagged(cc.get("page_url") or COMFY_CLOUD_URL),
+        }
     return {
         "title": "%s x %s" % ("{:,}".format(how_many), job),
         "unit": unit,
@@ -140,6 +165,8 @@ def plan(data, job, how_many, your_gpu, your_seconds, order):
         "warning": workload.get("host_ram_warning") or "",
         "updated_at": data.get("updated_at") or "",
         "more_url": tagged(page + ("&" if "?" in page else "?") + JOBS[job][4] + str(how_many)) if page else "",
+        "quick_start": quick_start,
+        "comfy_cloud": comfy_cloud,
         "rows": rows,
     }
 
@@ -155,7 +182,16 @@ def as_text(result):
     for extra in (result["basis"], result["warning"]):
         if extra:
             lines.append(extra)
+    qs = result.get("quick_start")
+    if qs and qs.get("url"):
+        rate = " ($%.2f/h)" % qs["usd_per_hr"] if qs.get("usd_per_hr") else ""
+        gpu = " on %s" % qs["gpu"] if qs.get("gpu") else ""
+        lines.append("Ready-made GPU setup: %s%s%s -> %s" % (qs["label"], gpu, rate, qs["url"]))
+    cc = result.get("comfy_cloud")
+    if cc and cc.get("url"):
+        lines.append("Run in browser (no GPU to manage): %s -> %s" % (cc.get("label") or "Comfy Cloud", cc["url"]))
     lines.append("Prices read %s. Source: %s" % (result["updated_at"][:16].replace("T", " ") + " UTC", result["more_url"]))
+    lines.append("Some of the links are from our partners. We might earn a commission if you click one.")
     return "\n".join(lines)
 
 
