@@ -79,7 +79,7 @@ Then restart ComfyUI. An example workflow is under Templates, in this node's own
 
 ## Who makes it
 
-[FastGPU](https://fastgpu.co/ai-video-cost?utm_source=comfyui&utm_medium=readme) compares GPU cloud prices. Some of the links are from our partners. We might earn a commission if you click one.
+[FastGPU](https://fastgpu.co/ai-video-cost?utm_source=comfyui&utm_medium=readme) compares live cloud and [dedicated bare-metal GPU server](https://fastgpu.co/bare-metal-gpu?utm_source=comfyui&utm_medium=readme) prices (also available as an interactive [ComfyUI & LoRA GPU Cost Calculator Space](https://huggingface.co/spaces/fastgpu/comfyui-video-lora-gpu-calculator) and [Q1 2027 GPU vs. API Break-Even Space](https://huggingface.co/spaces/fastgpu/llm-inference-cost-calculator)). Some of the links are from our partners. We might earn a commission if you click one.
 
 A job, model or card missing, or a time that looks wrong on your machine? Open an issue with the card, the job and the seconds you got.
 
