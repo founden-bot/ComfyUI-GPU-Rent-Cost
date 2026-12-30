@@ -29,6 +29,10 @@ They use RunPod's own ComfyUI image, and [the start script is open](https://gith
 
 Prefer ComfyUI in your browser with no GPU machine to start or stop? Compare [Comfy Cloud plans against renting a GPU by the hour](https://fastgpu.co/providers/comfycloud?utm_source=comfyui&utm_medium=readme).
 
+## Moving a ComfyUI video pipeline off AWS, GCP, or Azure?
+
+Compare live 90-day Q1 2027 compute plus outbound media egress across RTX PRO 6000 (96 GB), L40S, and RTX 5090 clouds in the [Q1 2027 Video-Gen GPU Migration TCO Planner](https://fastgpu.co/q1-gpu-migration?workload=video&utm_source=comfyui&utm_medium=readme&utm_campaign=q1-2027-migration).
+
 ## The jobs
 
 | Job | Timed with |
