@@ -88,3 +88,16 @@ Then restart ComfyUI. An example workflow is under Templates, in this node's own
 A job, model or card missing, or a time that looks wrong on your machine? Open an issue with the card, the job and the seconds you got.
 
 MIT License.
+
+<!-- vram-benchmark-2027 -->
+## Jan 2027 Live Cloud GPU $/GB-VRAM/hr Reference (RTX 4090 / 5090 / RTX PRO 6000 / A100 / H100)
+
+Compare live on-demand rental floors for ComfyUI video, image, and LoRA runs ([live table](https://fastgpu.co/gpu-pricing?utm_source=github&utm_medium=comfyui-node&utm_campaign=vram-price-2027) | [Open in Colab](https://colab.research.google.com/github/founden-bot/fastgpu-cloud-gpu-prices/blob/main/notebooks/2027_vram_price_and_h100_a100_4090_picker.ipynb)):
+
+- **RTX 4090 (24 GB):** [$0.17/hr Packet.ai](https://fastgpu.co/providers/packet/rtx-4090?utm_source=github&utm_medium=comfyui-node&utm_campaign=vram-price-2027) ($0.0071/GB-hr) | [$0.31/hr Vast.ai](https://fastgpu.co/providers/vast/rtx-4090?utm_source=github&utm_medium=comfyui-node&utm_campaign=vram-price-2027) | [$0.34/hr RunPod](https://fastgpu.co/providers/runpod/rtx-4090?utm_source=github&utm_medium=comfyui-node&utm_campaign=vram-price-2027)
+- **RTX 5090 (32 GB):** [$0.27/hr Packet.ai](https://fastgpu.co/providers/packet/rtx-5090?utm_source=github&utm_medium=comfyui-node&utm_campaign=vram-price-2027) ($0.0084/GB-hr) | [$0.69/hr RunPod](https://fastgpu.co/providers/runpod/rtx-5090?utm_source=github&utm_medium=comfyui-node&utm_campaign=vram-price-2027)
+- **RTX PRO 6000 (96 GB):** [$0.76/hr Packet.ai](https://fastgpu.co/providers/packet/rtx-pro-6000?utm_source=github&utm_medium=comfyui-node&utm_campaign=vram-price-2027) ($0.0079/GB-hr)
+- **A100 80GB & H100 PCIe:** [A100 on Packet.ai ($0.79/hr)](https://fastgpu.co/providers/packet/a100-80gb?utm_source=github&utm_medium=comfyui-node&utm_campaign=vram-price-2027) | [H100 PCIe on RunPod ($1.99/hr + $10 Google bonus)](https://fastgpu.co/providers/runpod/h100-pcie?utm_source=github&utm_medium=comfyui-node&utm_campaign=vram-price-2027) | [Vultr $300 free credit](https://fastgpu.co/free-gpu-credits/vultr?utm_source=github&utm_medium=comfyui-node&utm_campaign=vram-price-2027)
+
+Some of the links are from our partners. We might earn a commission if you click one.
+<!-- /vram-benchmark-2027 -->
